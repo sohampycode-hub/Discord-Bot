@@ -6,8 +6,13 @@ import json
 import os 
 import webserver 
 
+ENV_DISCORD_TOKEN = "YOUR_DISCORD_TOKEN" # MAKE A FILE NAMED .env AND ADD THIS LINE THERE WITH YOUR ACTUAL DISCORD TOKEN IN THE PLACE OF YOUR_DISCORD_TOKEN 
+
 load_dotenv()
-token = os.getenv('DISCORD_TOKEN')
+token = os.getenv(ENV_DISCORD_TOKEN)
+if not token:
+    raise RuntimeError(f"{ENV_DISCORD_TOKEN} not found in environment variables. "
+                       f"Please set it in your .env file or as an environment variable.")
 
 handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
 intents = discord.Intents.default()
@@ -153,3 +158,4 @@ async def balance(interaction: discord.Interaction, member: discord.Member = Non
 
 webserver.keep_alive()
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)  
+
